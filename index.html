@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SRITW | College Attendance Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+header {
+    background: #142b4a;
+    color: white;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 24px;
+}
+
+header p {
+    margin-top: 5px;
+    color: #cbd5e1;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    background: white;
+    color: #142b4a;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    padding: 35px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.card p {
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #142b4a;
+}
+
+/* STUDENT RECORDS */
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 150px;
+}
+
+button {
+    background: #142b4a;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #254b78;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    text-align: left;
+    padding: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #f8fafc;
+    color: #142b4a;
+}
+
+/* ATTENDANCE CHART */
+
+.attendance-chart-section {
+    background: white;
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.attendance-chart-section h2 {
+    color: #142b4a;
+    margin-bottom: 30px;
+}
+
+.donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    padding: 15px;
+}
+
+.donut-chart {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease;
+}
+
+.donut-center {
+    width: 145px;
+    height: 145px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-center strong {
+    font-size: 34px;
+    color: #142b4a;
+}
+
+.donut-center span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 200px;
+}
+
+.donut-legend div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #334155;
+    font-size: 16px;
+}
+
+.donut-legend strong {
+    margin-left: auto;
+    color: #142b4a;
+    font-size: 18px;
+}
+
+.legend-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.present-dot {
+    background: #22c55e;
+}
+
+.absent-dot {
+    background: #ef4444;
+}
+
+.late-dot {
+    background: #f59e0b;
+}
+
+.halfday-dot {
+    background: #6366f1;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .donut-layout {
+        gap: 30px;
+    }
+
+    .donut-chart {
+        width: 200px;
+        height: 200px;
+    }
+
+    .donut-center {
+        width: 120px;
+        height: 120px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div>
+        <h1>SRITW | Attendance Management</h1>
+        <p>Sumathi Reddy Institute of Technology for Women</p>
+    </div>
+
+    <div class="logo">SR</div>
+</header>
+
+<div class="container">
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+        <h2>College Attendance Dashboard</h2>
+        <p>Live student records from Odoo</p>
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total Students</p>
+            <h2 id="total">Loading...</h2>
+        </div>
+
+        <div class="card">
+            <p>Eligible Students</p>
+            <h2 id="eligible">—</h2>
+        </div>
+
+        <div class="card">
+            <p>Low Attendance</p>
+            <h2 id="low">—</h2>
+        </div>
+
+        <div class="card">
+            <p>Database Connection</p>
+            <h2 style="color:#16a34a;font-size:22px">
+                Connected
+            </h2>
+        </div>
+
+    </div>
+
+    <!-- STUDENT RECORDS -->
+
+    <div class="section">
+
+        <h2>Student Records</h2>
+
+        <div class="controls">
+            <input id="search" placeholder="Search student name...">
+
+            <button onclick="downloadCSV()">
+                Download CSV
+            </button>
+
+            <button onclick="loadStudents()">
+                Refresh
+            </button>
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Attendance %</th>
+                    <th>Attendance Warning</th>
+                </tr>
+            </thead>
+
+            <tbody id="students">
+                <tr>
+                    <td colspan="3">Loading student records...</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- LIVE ATTENDANCE DOUGHNUT CHART -->
+
+    <section class="attendance-chart-section">
+
+        <h2>Live Attendance Status Overview</h2>
+
+        <div class="donut-layout">
+
+            <div class="donut-chart" id="attendance-donut">
+
+                <div class="donut-center">
+                    <strong id="total-attendance">0</strong>
+                    <span>Records</span>
+                </div>
+
+            </div>
+
+            <div class="donut-legend">
+
+                <div>
+                    <span class="legend-dot present-dot"></span>
+                    Present
+                    <strong id="present-count">0</strong>
+                </div>
+
+                <div>
+                    <span class="legend-dot absent-dot"></span>
+                    Absent
+                    <strong id="absent-count">0</strong>
+                </div>
+
+                <div>
+                    <span class="legend-dot late-dot"></span>
+                    Late
+                    <strong id="late-count">0</strong>
+                </div>
+
+                <div>
+                    <span class="legend-dot halfday-dot"></span>
+                    Half Day
+                    <strong id="halfday-count">0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    Developed by Harika Vallala | B.Tech Data Science | SRITW
+</footer>
+
+<!-- STUDENT DATA JAVASCRIPT -->
+
+<script>
+
+let studentData = [];
+
+async function loadStudents() {
+
+    try {
+
+        const response = await fetch("/students");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch student records");
+        }
+
+        studentData = await response.json();
+
+        if (!Array.isArray(studentData)) {
+            throw new Error("Invalid student data");
+        }
+
+        document.getElementById("total").textContent =
+            studentData.length;
+
+        document.getElementById("eligible").textContent =
+            studentData.filter(s => s.warning === "Eligible").length;
+
+        document.getElementById("low").textContent =
+            studentData.filter(s => s.warning === "Low Attendance").length;
+
+        displayStudents(studentData);
+
+    } catch (error) {
+
+        console.error("Student loading error:", error);
+
+        document.getElementById("students").innerHTML =
+            "<tr><td colspan='3'>Unable to load Odoo records.</td></tr>";
+    }
+}
+
+function displayStudents(data) {
+
+    const tbody = document.getElementById("students");
+
+    tbody.innerHTML = "";
+
+    data.forEach(student => {
+
+        tbody.innerHTML += `
+        <tr>
+            <td>${student.name}</td>
+            <td>${student.percentage}%</td>
+            <td>${student.warning}</td>
+        </tr>`;
+
+    });
+}
+
+/* SEARCH STUDENTS */
+
+document.getElementById("search").addEventListener("input", function() {
+
+    const query = this.value.toLowerCase();
+
+    displayStudents(
+        studentData.filter(s =>
+            s.name.toLowerCase().includes(query)
+        )
+    );
+
+});
+
+/* DOWNLOAD CSV */
+
+function downloadCSV() {
+
+    let csv = "Student Name,Attendance Percentage,Attendance Warning\n";
+
+    studentData.forEach(s => {
+
+        csv += `"${s.name}",${s.percentage}%,"${s.warning}"\n`;
+
+    });
+
+    const blob = new Blob([csv], {
+        type: "text/csv"
+    });
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "SRITW_Student_Attendance.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+/* LIVE ATTENDANCE SUMMARY */
+
+async function loadAttendanceSummary() {
+
+    try {
+
+        const response = await fetch("/attendance-summary");
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch attendance summary");
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            throw new Error(data.error);
+        }
+
+        const present = data.Present || 0;
+        const absent = data.Absent || 0;
+        const late = data.Late || 0;
+        const halfday = data["Half Day"] || 0;
+
+        const total = present + absent + late + halfday;
+
+        document.getElementById("present-count").textContent = present;
+
+        document.getElementById("absent-count").textContent = absent;
+
+        document.getElementById("late-count").textContent = late;
+
+        document.getElementById("halfday-count").textContent = halfday;
+
+        document.getElementById("total-attendance").textContent = total;
+
+        /* CALCULATE CHART PERCENTAGES */
+
+        const p1 = total ? present / total * 100 : 0;
+
+        const p2 = total ? absent / total * 100 : 0;
+
+        const p3 = total ? late / total * 100 : 0;
+
+        const p4 = total ? halfday / total * 100 : 0;
+
+        /* UPDATE LIVE DOUGHNUT CHART */
+
+        document.getElementById("attendance-donut").style.background =
+            `conic-gradient(
+                #22c55e 0% ${p1}%,
+                #ef4444 ${p1}% ${p1 + p2}%,
+                #f59e0b ${p1 + p2}% ${p1 + p2 + p3}%,
+                #6366f1 ${p1 + p2 + p3}% 100%
+            )`;
+
+    } catch (error) {
+
+        console.error("Attendance chart error:", error);
+
+    }
+}
+
+/* LOAD DASHBOARD DATA */
+
+loadStudents();
+
+loadAttendanceSummary();
+
+</script>
+
+</body>
+</html>
