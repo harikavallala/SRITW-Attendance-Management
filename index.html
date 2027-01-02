@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>SRITW | College Attendance Management</title>
-
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#123b70">
 <style>
 * {
     margin: 0;
@@ -619,6 +620,14 @@ loadStudents();
 loadAttendanceSummary();
 
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/static/sw.js")
+            .then(() => console.log("SRITW App Ready!"))
+            .catch(error => console.log("Service Worker Error:", error));
+    });
+}
+</script>
 </body>
 </html>
